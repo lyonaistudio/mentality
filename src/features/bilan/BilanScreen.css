@@ -1,0 +1,11 @@
+.bilan-title { font-size: 56px; margin: var(--s5) 0 var(--s5); }
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr; margin: 0;
+  border-top: 1px solid var(--line);
+}
+.stats > div { padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+.stats > div:nth-child(odd) { padding-right: var(--s4); border-right: 1px solid var(--line); }
+.stats > div:nth-child(even) { padding-left: var(--s4); }
+.stats dd { margin: var(--s1) 0 0; font-size: 44px; font-weight: 800; line-height: 1; }
+.stats small { font-family: var(--font-text); font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.bilan-note { margin-top: var(--s5); font-size: 15px; }

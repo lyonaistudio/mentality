@@ -1,0 +1,65 @@
+/* Design system Mentality : les disques olympiques.
+   Les couleurs servent à s'orienter (un jour = une couleur), pas à décorer. */
+:root {
+  --bg: #161a23;          /* ardoise bleutée */
+  --surface: #222836;
+  --surface-2: #2b3242;
+  --line: #343c4f;
+  --text: #eef1f4;        /* blanc craie */
+  --muted: #a3abbc;       /* 6,4:1 sur surface, AA */
+  --faint: #6f788c;       /* uniquement décoratif / désactivé */
+
+  --red: #e5383b;         /* lundi */
+  --blue: #2f7bf6;        /* mercredi */
+  --yellow: #f5c518;      /* jeudi */
+  --green: #2fb56a;       /* vendredi */
+  --steel: #8a93a6;       /* MMA et repos */
+
+  /* Couleur du jour courant (redéfinie par data-day) */
+  --day: var(--steel);
+  --on-day: #161a23;
+
+  --danger: #ff6b6b;
+  --ok: #3fd07f;
+
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-text: 'Instrument Sans', -apple-system, system-ui, sans-serif;
+
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --tap: 48px;            /* cible tactile minimale */
+  --tap-l: 64px;
+
+  --t-fast: 150ms;
+  --t-med: 200ms;
+  --t-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --tabbar-h: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+[data-day='lundi'] { --day: var(--red); --on-day: #fff; }
+[data-day='mercredi'] { --day: var(--blue); --on-day: #fff; }
+[data-day='jeudi'] { --day: var(--yellow); --on-day: #161a23; }
+[data-day='vendredi'] { --day: var(--green); --on-day: #161a23; }
+[data-day='mardi'],
+[data-day='samedi'],
+[data-day='dimanche'] { --day: var(--steel); --on-day: #161a23; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+}

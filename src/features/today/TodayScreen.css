@@ -1,0 +1,9 @@
+.today-hero { padding: var(--s5) 0 var(--s6); }
+.today-day { color: var(--day); font-size: 22px; letter-spacing: 0.08em; }
+.today-title { font-size: 64px; margin-top: var(--s2); }
+.today-meta { display: flex; gap: var(--s2); margin-top: var(--s3); color: var(--muted); font-size: 17px; }
+.today-meta .num { font-size: 20px; color: var(--text); font-weight: 700; }
+.today-list .row { justify-content: flex-start; }
+.today-idx { width: 28px; flex: none; color: var(--day); font-size: 22px; font-weight: 800; }
+.today-ex { flex: 1; font-weight: 500; }
+.today-reps { color: var(--muted); font-size: 19px; font-weight: 700; }

@@ -1,0 +1,7 @@
+.coach-title { font-size: 46px; margin-top: var(--s5); }
+.coach-lead { margin: var(--s3) 0 var(--s5); font-size: 15px; }
+.coach-item { padding: var(--s4) 0; display: grid; gap: var(--s1); }
+.coach-big { font-size: 40px; font-weight: 800; line-height: 1.05; }
+.coach-big small { font-family: var(--font-text); font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+.coach-item .muted { font-size: 15px; }
+.coach-disclaimer { margin-top: var(--s5); font-size: 13px; color: var(--muted); }

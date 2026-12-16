@@ -1,0 +1,24 @@
+.stepper {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s2);
+}
+.stepper-btn {
+  display: grid; place-items: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--surface); color: var(--text);
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast);
+}
+.stepper-m .stepper-btn { width: 48px; height: 48px; }
+.stepper-btn:active { transform: scale(0.92); background: var(--surface-2); }
+.stepper-btn:disabled { opacity: 0.35; }
+.stepper-value { display: flex; align-items: baseline; justify-content: center; gap: 6px; min-width: 0; }
+.stepper-value input {
+  width: 100%; min-width: 0; max-width: 5.5ch; min-height: var(--tap);
+  background: transparent; border: 0; padding: 0;
+  text-align: center;
+  font-size: 56px; font-weight: 800; line-height: 1;
+  border-bottom: 2px solid transparent;
+}
+.stepper-m .stepper-value input { font-size: 34px; max-width: 4.5ch; }
+.stepper-value input:focus { outline: none; border-bottom-color: var(--day); }
+.stepper-value input::placeholder { color: var(--faint); }
+.stepper-unit { font-size: 17px; color: var(--muted); font-weight: 600; }

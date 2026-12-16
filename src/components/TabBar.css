@@ -1,0 +1,18 @@
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 6px calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(8px + var(--safe-left));
+  background: rgba(22, 26, 35, 0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid var(--line);
+}
+.tabbar-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 52px;
+  color: var(--muted);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
+  transition: color var(--t-fast) var(--ease);
+}
+.tabbar-item[aria-current='page'] { color: var(--text); }
+.tabbar-item[aria-current='page'] svg { color: var(--day); }
