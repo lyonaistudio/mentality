@@ -31,7 +31,7 @@ export function App() {
 
   return (
     <div className="app" data-day={dayKeyOf(new Date())}>
-      <main className="screen" key={tab} aria-hidden={showSession ? true : undefined}>
+      <main className="screen" key={`${tab}-${profile.id}`} aria-hidden={showSession ? true : undefined}>
         {tab === 'today' && <TodayScreen onOpenSettings={openSettings} onResume={() => setPausedId(null)} />}
         {tab === 'program' && <ProgramScreen onOpenSettings={openSettings} />}
         {tab === 'bilan' && <BilanScreen onOpenSettings={openSettings} />}
