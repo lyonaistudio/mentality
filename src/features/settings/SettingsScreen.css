@@ -20,3 +20,21 @@
 .settings-field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s3); border-top: 1px solid var(--line); padding-top: var(--s3); }
 .settings-field .stepper { width: 230px; }
 .settings-hint { font-size: 15px; }
+.settings-input { display: grid; gap: var(--s1); font-weight: 600; font-size: 15px; }
+.settings-input input {
+  min-height: var(--tap); padding: 0 var(--s4); border-radius: var(--r-s);
+  background: var(--surface); color: var(--text); border: 1.5px solid var(--line);
+  font-size: max(16px, 1rem); font-weight: 500; font-family: var(--font-text);
+}
+.settings-input input:focus-visible { border-color: var(--text); outline: none; }
+.sheet .settings-input input { background: var(--bg); }
+.settings-error { color: #ff8a8c; }
+.settings-backup { font-size: 15px; font-weight: 600; }
+.settings-code { display: grid; gap: var(--s2); padding-top: var(--s2); }
+.settings-code-title { font-weight: 600; }
+.settings-code-value { font-family: var(--font-text); font-size: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; user-select: all; }
+.settings-code-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.settings-link { justify-self: start; color: var(--muted); font-size: 15px; padding-left: 0; }
+.settings-versions { margin: 0; }
+.settings-version { width: 100%; justify-content: space-between; min-height: var(--tap); }
+.settings-version .num { font-family: var(--font-text); }

@@ -31,3 +31,11 @@
 }
 .mma-dot[aria-checked='true'] { background: var(--text); color: var(--bg); box-shadow: none; }
 .mma-hint { font-size: 15px; }
+.today-banners { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.today-banner {
+  display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  background: var(--surface); border-radius: var(--r-m); border-left: 3px solid var(--day);
+}
+.today-banner p { flex: 1; font-size: 15px; }
+.today-banner-bad { border-left-color: var(--red); }
+.today-banner-btn { flex: none; width: auto; min-height: var(--tap); padding: 0 var(--s4); background: var(--surface-2); font-size: 15px; }

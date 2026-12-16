@@ -1,0 +1,19 @@
+# Worker Mentality (offre gratuite Cloudflare).
+# Les secrets (ACCESS_CODE, VAPID_PRIVATE_KEY) ne sont JAMAIS ici :
+# ils sont envoyés à Cloudflare avec « npx wrangler secret put ».
+name = "mentality"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# 15h et 16h UTC = 17h à Paris en heure d'été et en heure d'hiver ; le Worker vérifie l'heure.
+crons = ["0 15,16 * * *"]
+
+[vars]
+ALLOWED_ORIGINS = "https://lyonaistudio.github.io,http://localhost:4336,http://localhost:4337"
+VAPID_SUBJECT = "https://lyonaistudio.github.io/mentality/"
+VAPID_PUBLIC_KEY = "A_REMPLIR_AU_DEPLOIEMENT"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "A_REMPLIR_AU_DEPLOIEMENT"

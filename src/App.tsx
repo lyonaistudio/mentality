@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useProfile } from './lib/profile';
 import { ProfilePicker } from './features/profile/ProfilePicker';
@@ -12,6 +12,7 @@ import { SessionScreen } from './features/session/SessionScreen';
 import { SummaryView } from './features/session/SummaryView';
 import { getActiveSession } from './db/session';
 import { dayKeyOf } from './data/program';
+import { refreshPush } from './sync/push';
 
 export function App() {
   const { profile } = useProfile();
@@ -20,6 +21,27 @@ export function App() {
   // Séance mise en pause par l'utilisateur (sinon, une séance en cours se rouvre toute seule).
   const [pausedId, setPausedId] = useState<string | null>(null);
   const [summaryId, setSummaryId] = useState<string | null>(null);
+
+  // Toucher la notification de 17h : ouvre le Coach sur la case « Créatine ».
+  const [focusCreatine, setFocusCreatine] = useState(() => new URLSearchParams(location.search).get('ouvrir') === 'creatine');
+  useEffect(() => {
+    if (focusCreatine) {
+      setTab('coach');
+      const u = new URL(location.href);
+      u.searchParams.delete('ouvrir');
+      history.replaceState(null, '', u);
+    }
+  }, [focusCreatine]);
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const onMsg = (e: MessageEvent) => {
+      if ((e.data as { type?: string } | null)?.type === 'ouvrir') { setSettingsOpen(false); setTab('coach'); setFocusCreatine(false); setTimeout(() => setFocusCreatine(true), 0); }
+    };
+    navigator.serviceWorker.addEventListener('message', onMsg);
+    return () => navigator.serviceWorker.removeEventListener('message', onMsg);
+  }, []);
+  // Abonnement au rappel vérifié au démarrage et au changement de profil.
+  useEffect(() => { if (profile) void refreshPush(profile.name); }, [profile?.name]);
 
   const active = useLiveQuery(() => (profile ? getActiveSession(profile.id) : undefined), [profile?.id]);
 
@@ -35,9 +57,9 @@ export function App() {
         {tab === 'today' && <TodayScreen onOpenSettings={openSettings} onResume={() => setPausedId(null)} />}
         {tab === 'program' && <ProgramScreen onOpenSettings={openSettings} />}
         {tab === 'bilan' && <BilanScreen onOpenSettings={openSettings} />}
-        {tab === 'coach' && <CoachScreen onOpenSettings={openSettings} />}
+        {tab === 'coach' && <CoachScreen onOpenSettings={openSettings} focusCreatine={focusCreatine} />}
       </main>
-      <TabBar current={tab} onChange={setTab} />
+      <TabBar current={tab} onChange={(t) => { setFocusCreatine(false); setTab(t); }} />
       {settingsOpen && <SettingsScreen onClose={() => setSettingsOpen(false)} />}
       {showSession && (
         <SessionScreen

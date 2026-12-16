@@ -5,6 +5,8 @@ import { useActiveProfile, useProfile } from '../../lib/profile';
 import { Plate } from '../../components/Plate';
 import { Stepper } from '../../components/Stepper';
 import { IconBack } from '../../components/Icons';
+import { ServerSection } from './ServerSection';
+import { BackupSection } from './BackupSection';
 import './SettingsScreen.css';
 
 export function SettingsScreen({ onClose }: { onClose: () => void }) {
@@ -56,6 +58,9 @@ export function SettingsScreen({ onClose }: { onClose: () => void }) {
         </div>
         <p className="muted settings-hint">Le poids sert aux repères de protéines et de calories. Chaque changement est enregistré comme une pesée du jour.</p>
       </section>
+
+      <BackupSection profile={profile} />
+      <ServerSection />
     </div>
   );
 }

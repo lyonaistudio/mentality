@@ -13,6 +13,7 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import { ShortSessionSheet } from '../session/ShortSessionSheet';
 import { CatchUpSheet } from './CatchUpSheet';
 import { MmaSheet } from './MmaSheet';
+import { TodayBanners } from './TodayBanners';
 import './TodayScreen.css';
 
 const fmtDate = (iso: string) =>
@@ -77,6 +78,7 @@ export function TodayScreen({ onOpenSettings, onResume }: { onOpenSettings: () =
         )}
       </section>
 
+      <TodayBanners profileId={profile.id} onOpenSettings={onOpenSettings} />
       {error && <p className="today-error" role="alert">{error}</p>}
 
       {active ? (

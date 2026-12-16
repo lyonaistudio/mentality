@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db/schema';
 import type { Session } from '../../db/types';
+import { backupNow } from '../../sync/backup';
 import { cancelSession, finishSession, replacePlan, setFeedback, updateCursor } from '../../db/session';
 import { DAY_COLORS, DAY_ON_COLORS } from '../../data/program';
 import { exerciseInfo } from '../../data/exercises';
@@ -45,6 +46,8 @@ export function SessionScreen({ session, onPause, onFinished }: Props) {
 
   const finish = async () => {
     await finishSession(session.id);
+    // Fin de séance : la sauvegarde en ligne part tout de suite (sans attendre le regroupement).
+    void backupNow(session.profileId, { force: true });
     onFinished(session.id);
   };
 
