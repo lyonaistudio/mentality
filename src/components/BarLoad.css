@@ -1,0 +1,12 @@
+.barload { width: 100%; max-width: 360px; }
+.barload-plate { animation: plate-load 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) 150ms both; }
+.barload-collar { animation: collar-on 240ms var(--ease) 720ms both; }
+@keyframes plate-load {
+  from { transform: translateX(130px); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes collar-on { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .barload-plate, .barload-collar { animation: none; }
+}

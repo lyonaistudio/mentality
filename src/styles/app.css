@@ -54,3 +54,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
 }
+
+/* Dans une feuille (fond surface), les boutons − / + passent sur le fond de l'app pour rester visibles. */
+.sheet .stepper-btn { background: var(--bg); }
+.sheet .btn-quiet { background: var(--bg); }

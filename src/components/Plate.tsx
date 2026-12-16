@@ -11,6 +11,8 @@ interface PlateProps {
   bottom?: string;
   /** 0 → 1 : part de l'anneau encore pleine (chronomètre). Absent = anneau plein, sans piste. */
   progress?: number;
+  /** Couleur de l'anneau du chrono (contraste avec la peinture). */
+  ringColor?: string;
   /** Contenu centré par-dessus le moyeu (gros chiffres du chrono). */
   children?: ReactNode;
   /** Le moyeu central (masqué quand on affiche des chiffres). */
@@ -24,7 +26,7 @@ interface PlateProps {
  * Viewbox 200×200 : jante (r 100→88), face peinte, anneau en relief (r 62),
  * moyeu acier (r 26) et trou de barre (r 13).
  */
-export function Plate({ size, color = '#3a4153', top, bottom, progress, children, hub = true, className, label }: PlateProps) {
+export function Plate({ size, color = '#3a4153', ringColor = '#fff', top, bottom, progress, children, hub = true, className, label }: PlateProps) {
   const id = useId().replace(/:/g, '');
   const ringR = 76;
   const circumference = 2 * Math.PI * ringR;
@@ -58,10 +60,10 @@ export function Plate({ size, color = '#3a4153', top, bottom, progress, children
           <>
             <circle cx="100" cy="100" r={ringR} fill="none" stroke="#000" strokeOpacity="0.32" strokeWidth="14" />
             <circle
-              cx="100" cy="100" r={ringR} fill="none" stroke="#fff" strokeOpacity="0.9" strokeWidth="14"
+              cx="100" cy="100" r={ringR} fill="none" stroke={ringColor} strokeOpacity="0.92" strokeWidth="14"
               strokeLinecap="butt"
-              strokeDasharray={circumference}
-              strokeDashoffset={circumference * (1 - clamped)}
+              strokeDasharray={clamped >= 0.999 ? undefined : circumference}
+              strokeDashoffset={clamped >= 0.999 ? undefined : circumference * (1 - clamped)}
               transform="rotate(-90 100 100)"
               style={{ transition: 'stroke-dashoffset 120ms linear' }}
             />

@@ -44,8 +44,20 @@ export interface Session {
   status: SessionStatus;
   /** Liste figée des exercices de la séance (programme du moment, éventuellement raccourci). */
   plan: { exerciseId: string; sets: number; repMin: number; repMax: number; restSec: number; perSide?: boolean }[];
-  /** État de reprise. */
-  cursor: { exerciseIndex: number; restEndsAt?: number; restTotalSec?: number };
+  /** État de reprise : tout ce qu'il faut pour revenir exactement au même endroit. */
+  cursor: SessionCursor;
+}
+
+export interface SessionCursor {
+  exerciseIndex: number;
+  /** Échauffement en cours (avant le premier exercice). */
+  phase: 'warmup' | 'exercise';
+  restEndsAt?: number;
+  restTotalSec?: number;
+  /** Ressenti à demander pour cet exercice (après sa dernière série). */
+  pendingRir?: string;
+  /** Saisie en cours, pour la retrouver après une interruption. */
+  draft?: { exerciseId: string; kg: number | null; reps: number | null };
 }
 
 export interface SetEntry {

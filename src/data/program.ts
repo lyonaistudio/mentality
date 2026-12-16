@@ -112,3 +112,15 @@ export function formatReps(e: ProgramExercise): string {
   const reps = e.repMin === e.repMax ? `${e.repMin}` : `${e.repMin}-${e.repMax}`;
   return `${e.sets}×${reps}${e.perSide ? ' par côté' : ''}`;
 }
+
+/** Couleur d'orientation de chaque jour (disques olympiques). */
+export const DAY_COLORS: Record<DayKey, string> = {
+  lundi: '#E5383B', mardi: '#8A93A6', mercredi: '#2F7BF6', jeudi: '#F5C518',
+  vendredi: '#2FB56A', samedi: '#8A93A6', dimanche: '#8A93A6',
+};
+
+/** Couleur de texte lisible (AA) posée sur la couleur du jour. */
+export const DAY_ON_COLORS: Record<DayKey, string> = {
+  lundi: '#FFFFFF', mardi: '#161A23', mercredi: '#FFFFFF', jeudi: '#161A23',
+  vendredi: '#161A23', samedi: '#161A23', dimanche: '#161A23',
+};

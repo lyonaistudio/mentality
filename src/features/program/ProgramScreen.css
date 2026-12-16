@@ -26,3 +26,24 @@
 .fiche dt:first-child { margin-top: 0; }
 .fiche dd { margin: 0; }
 .fiche-cues, .fiche-alts { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); }
+.fiche-step { display: grid; gap: var(--s3); }
+.fiche-step .muted { font-size: 15px; }
+.fiche-weeks .row { min-height: 48px; }
+.fiche-weeks .muted { font-size: 14px; }
+.fiche-week-val { font-weight: 700; font-size: 17px; text-align: right; }
+.program-titlebar { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+.program-edit { flex: none; margin-top: var(--s2); min-width: 104px; }
+.program-li-edit { display: flex; align-items: center; }
+.program-li-edit .program-row { flex: 1; min-width: 0; }
+.program-move { display: flex; flex: none; }
+.program-move .icon-btn:disabled { opacity: 0.25; }
+.program-tools { display: grid; gap: var(--s3); margin-top: var(--s5); }
+.program-tools-title { margin-top: var(--s4); }
+.program-reset { color: var(--danger); }
+.program-msg { font-size: 15px; color: var(--muted); }
+.edit-ex { display: grid; gap: var(--s3); }
+.edit-ex .settings-field .stepper { width: 200px; }
+.picker-list { display: grid; gap: var(--s4); }
+.picker-group { margin-bottom: var(--s2); }
+.picker-eq { font-size: 14px; flex: none; }
+.row[aria-current='true'] { color: var(--day); }

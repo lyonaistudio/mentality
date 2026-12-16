@@ -13,8 +13,11 @@ import './styles/app.css';
 import { App } from './App';
 import { requestPersistentStorage } from './db/schema';
 import { ProfileProvider } from './lib/profile';
+import { unlockAudio } from './lib/audio';
 
 void requestPersistentStorage();
+// iOS : le son n'est permis qu'après un toucher ; on (re)débloque à chaque toucher.
+document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

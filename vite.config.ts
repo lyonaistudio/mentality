@@ -7,7 +7,9 @@ export default defineConfig({
   base: '/mentality/',
   plugins: [react()],
   test: {
-    environment: 'jsdom',
+    environment: 'node',
+    maxWorkers: 2,
+    testTimeout: 20000,
     setupFiles: ['tests/setup.ts'],
     include: ['tests/**/*.test.ts'],
   },

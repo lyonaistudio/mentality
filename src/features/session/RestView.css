@@ -1,0 +1,57 @@
+.rest {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--s4);
+  padding: calc(var(--s5) + var(--safe-top)) calc(var(--s5) + var(--safe-right)) calc(var(--s5) + var(--safe-bottom)) calc(var(--s5) + var(--safe-left));
+  background: var(--bg);
+  animation: fade var(--t-med) var(--ease) both;
+  overflow-y: auto;
+}
+.rest-eyebrow { align-self: flex-start; }
+.rest-plate-wrap { flex: 1; display: grid; place-items: center; min-height: 0; width: 100%; }
+.rest-digits {
+  font-size: clamp(64px, 22vw, 112px); font-weight: 900; line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+.rest-next { color: var(--muted); text-align: center; font-size: 16px; }
+.rest-controls { width: 100%; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: var(--s3); }
+.rest-btn {
+  min-height: var(--tap-l); border-radius: var(--r-m);
+  background: var(--surface); font-size: 22px; font-weight: 800;
+  transition: transform var(--t-fast) var(--ease);
+}
+.rest-btn:active { transform: scale(0.96); }
+.rest-btn:disabled { opacity: 0.35; }
+.rest-skip { font-family: var(--font-text); font-size: 17px; font-weight: 700; }
+
+/* Le disque « claque » comme posé sur la barre */
+.rest-plate.slam { animation: slam 380ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes slam {
+  0% { transform: translateY(-18px) scale(1.03); }
+  45% { transform: translateY(0) scale(0.965); }
+  70% { transform: translateY(-3px) scale(1.01); }
+  100% { transform: none; }
+}
+.rest-flash {
+  position: fixed; inset: 0; pointer-events: none; background: var(--day);
+  animation: flash 520ms ease-out both;
+}
+@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
+
+.rir { border: 0; margin: 0; padding: 0; width: 100%; }
+.rir legend { display: grid; gap: 2px; margin-bottom: var(--s3); padding: 0; }
+.rir-q { font-weight: 600; font-size: 17px; }
+.rir-sub { font-size: 14px; }
+.rir-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+.rir-btn {
+  min-height: 56px; border-radius: var(--r-m);
+  background: var(--surface-2); font-size: 26px; font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.rir-btn:active { background: var(--day); color: var(--on-day); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rest-plate.slam { animation: none; }
+  .rest-flash { animation-duration: 300ms; }
+}
