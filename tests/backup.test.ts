@@ -168,3 +168,32 @@ describe('sauvegarde en ligne et restauration complète', () => {
     expect(await backupNow('zonzal', { now: Date.now() + 120_000 })).toBe('rien à envoyer');
   });
 });
+
+describe('fichier de sauvegarde', () => {
+  it('rappel mensuel : un mois après la première séance ou le dernier export', async () => {
+    const { exportReminderDue } = await import('../src/sync/fileBackup');
+    expect(await exportReminderDue('zonzal')).toBe(false); // aucune séance
+    await seedHistory();
+    const now = Date.now();
+    expect(await exportReminderDue('zonzal', now)).toBe(false);
+    expect(await exportReminderDue('zonzal', now + 31 * 86_400_000)).toBe(true);
+    await db.meta.put({ key: 'export:zonzal', value: now + 20 * 86_400_000 });
+    expect(await exportReminderDue('zonzal', now + 31 * 86_400_000)).toBe(false);
+  });
+
+  it('import : refuse le fichier de l’autre profil, restaure le sien', async () => {
+    const { checkImport, importSnapshot } = await import('../src/sync/fileBackup');
+    await seedHistory();
+    const text = JSON.stringify(await buildSnapshot('zonzal'));
+    const toto = (await db.profiles.get('toto'))!;
+    const zonzal = (await db.profiles.get('zonzal'))!;
+    const bad = checkImport(text, toto);
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) expect(bad.error).toMatch(/Zonzal/);
+    await resetDb();
+    const c = checkImport(text, zonzal);
+    expect(c.ok).toBe(true);
+    if (c.ok) expect((await importSnapshot(c.snapshot, 'zonzal')).ok).toBe(true);
+    expect(await db.sets.where('profileId').equals('zonzal').count()).toBe(2);
+  });
+});

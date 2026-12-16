@@ -61,6 +61,9 @@ export function SettingsScreen({ onClose }: { onClose: () => void }) {
 
       <BackupSection profile={profile} />
       <ServerSection />
+      <p className="muted settings-version-info">
+        Mentality · version du {new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).format(new Date(__BUILD_TIME__))}
+      </p>
     </div>
   );
 }

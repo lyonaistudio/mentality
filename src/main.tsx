@@ -16,11 +16,23 @@ import { ProfileProvider } from './lib/profile';
 import { unlockAudio } from './lib/audio';
 import { startBackupWatcher } from './sync/backup';
 import { registerSW } from 'virtual:pwa-register';
+import { setUpdateReady } from './lib/update';
 
 void requestPersistentStorage();
 startBackupWatcher();
-// Service worker : hors ligne et notifications. Le message « Nouvelle version » arrive en phase 5.
-if (import.meta.env.PROD) registerSW({ immediate: true });
+// Service worker : hors ligne, notifications et « Nouvelle version disponible ».
+if (import.meta.env.PROD) {
+  const updateSW = registerSW({
+    immediate: true,
+    onNeedRefresh() { setUpdateReady(() => updateSW(true)); },
+    onRegisteredSW(_url, reg) {
+      // Vérifie les mises à jour à chaque retour dans l'appli (et toutes les heures).
+      if (!reg) return;
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void reg.update(); });
+      setInterval(() => void reg.update(), 3600_000);
+    },
+  });
+}
 // iOS : le son n'est permis qu'après un toucher ; on (re)débloque à chaque toucher.
 document.addEventListener('pointerdown', unlockAudio, { passive: true });
 

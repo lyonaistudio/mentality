@@ -13,6 +13,7 @@ import { SummaryView } from './features/session/SummaryView';
 import { getActiveSession } from './db/session';
 import { dayKeyOf } from './data/program';
 import { refreshPush } from './sync/push';
+import { UpdateBanner } from './components/UpdateBanner';
 
 export function App() {
   const { profile } = useProfile();
@@ -68,6 +69,7 @@ export function App() {
           onFinished={(id) => { setSummaryId(id); setTab('today'); }}
         />
       )}
+      <UpdateBanner blocked={!!showSession} />
       {summaryId && <SummaryView sessionId={summaryId} onClose={() => setSummaryId(null)} />}
     </div>
   );

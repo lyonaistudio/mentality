@@ -6,26 +6,30 @@ import type { BackupState } from '../../sync/backup';
 import { getServer } from '../../sync/server';
 import { isoDay, parisHour } from '../../lib/dates';
 import { useNow } from '../../lib/useNow';
+import { useActiveProfile } from '../../lib/profile';
+import { exportReminderDue, exportToFile } from '../../sync/fileBackup';
 
 /** Bandeaux de l'écran Aujourd'hui : « Créatine prise ? » dès 17h, et alerte de sauvegarde. */
 export function TodayBanners({ profileId, onOpenSettings }: { profileId: ProfileId; onOpenSettings: () => void }) {
   const now = useNow(true, 60_000);
+  const profile = useActiveProfile();
   const today = isoDay(new Date(now));
   const data = useLiveQuery(async () => {
-    const [check, state, server, done] = await Promise.all([
+    const [check, state, server, done, exportDue] = await Promise.all([
       getChecklist(profileId, today),
       db.meta.get(`backup:${profileId}`).then((m) => (m?.value as BackupState | undefined) ?? {}),
       getServer(),
       db.sessions.where('profileId').equals(profileId).filter((s) => s.status === 'terminée').count(),
+      exportReminderDue(profileId, now),
     ]);
-    return { check, state, server, done };
-  }, [profileId, today]);
+    return { check, state, server, done, exportDue };
+  }, [profileId, today, Math.floor(now / 3600_000)]);
   if (!data) return null;
-  const { check, state, server, done } = data;
+  const { check, state, server, done, exportDue } = data;
   const creatine = parisHour(new Date(now)) >= 17 && !check.creatine;
   const failed = !!server && !!state.error && !state.offline;
   const notSetUp = !server && done > 0;
-  if (!creatine && !failed && !notSetUp) return null;
+  if (!creatine && !failed && !notSetUp && !exportDue) return null;
 
   return (
     <div className="today-banners">
@@ -45,6 +49,12 @@ export function TodayBanners({ profileId, onOpenSettings }: { profileId: Profile
         <div className="today-banner" role="status">
           <p><strong>Sauvegarde en ligne pas encore activée.</strong> <span className="muted">Renseigne le serveur pour ne rien perdre si tu changes de téléphone.</span></p>
           <button className="btn btn-quiet today-banner-btn" onClick={onOpenSettings}>Régler</button>
+        </div>
+      )}
+      {exportDue && (
+        <div className="today-banner" role="status">
+          <p><strong>Sauvegarde du mois.</strong> <span className="muted">Enregistre une copie de tes données dans un fichier.</span></p>
+          <button className="btn btn-quiet today-banner-btn" onClick={() => void exportToFile(profile)}>Exporter</button>
         </div>
       )}
     </div>

@@ -6,6 +6,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 // Chemin de base de GitHub Pages : https://lyonaistudio.github.io/mentality/
 export default defineConfig({
   base: '/mentality/',
+  // Date de la version, affichée dans les réglages.
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     VitePWA({

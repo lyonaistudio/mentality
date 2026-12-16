@@ -6,6 +6,7 @@ import { backupNow, getRecoveryCode, listRemote, normalizeCode, restoreRemote, t
 import { getServer } from '../../sync/server';
 import { Sheet } from '../../components/Sheet';
 import { formatBackupDate } from './backupLabel';
+import { FileBackup } from './FileBackup';
 
 export function BackupSection({ profile }: { profile: Profile }) {
   const data = useLiveQuery(async () => ({
@@ -61,6 +62,7 @@ export function BackupSection({ profile }: { profile: Profile }) {
       </div>
 
       <button className="btn btn-ghost settings-link" onClick={() => setRestore(true)}>Restaurer une sauvegarde en ligne</button>
+      <FileBackup profile={profile} />
       {restore && <RestoreSheet profile={profile} currentCode={code} onClose={() => setRestore(false)} onDone={(t) => { setMsg(t); setRestore(false); }} />}
     </section>
   );

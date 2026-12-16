@@ -38,3 +38,4 @@
 .settings-versions { margin: 0; }
 .settings-version { width: 100%; justify-content: space-between; min-height: var(--tap); }
 .settings-version .num { font-family: var(--font-text); }
+.settings-version-info { margin-top: var(--s6); font-size: 13px; }
